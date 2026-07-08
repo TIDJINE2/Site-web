@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TUULI-Nêlêmwa — Apprendre, préserver et partager</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/3.4.1/tailwind.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE6D0; --paper-2:#E6DABE; --card:#F5EEDC; --ink:#241B12;
+    --muted:#6B5F4C; --faint:#9C8B6E; --ochre:#8B5127; --ochre-dark:#6B3F1D; --ochre-light:#A9652F; --gold:#C79A5B;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Inter',sans-serif; background:var(--paper); color:var(--ink);
+    background-image: radial-gradient(circle at 10% 10%, rgba(139,81,39,0.06), transparent 40%), radial-gradient(circle at 90% 30%, rgba(139,81,39,0.06), transparent 35%);
+  }
+  .font-display{font-family:'Fraunces',serif; font-optical-sizing:auto;}
+  .font-mono{font-family:'IBM Plex Mono',monospace;}
+  .transition-all-200{transition:all .2s ease;}
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- NAV -->
+<header class="sticky top-0 z-40 border-b" style="border-color:rgba(139,81,39,0.15); background:rgba(239,230,208,0.92); backdrop-filter:blur(8px);">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+    <div class="flex items-center gap-2.5">
+      <div class="h-9 w-9 rounded-full flex items-center justify-center" style="border:1px solid rgba(139,81,39,0.3); background:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B5127" stroke-width="1.5"><path d="M3 12 L12 4 L21 12 L21 21 L3 21 Z"/><path d="M9 21 V13 H15 V21"/></svg></div>
+      <span class="font-display text-lg font-semibold tracking-wide">NÊLÊMWA</span>
+    </div>
+
+    <nav class="hidden items-center gap-5 lg:flex">
+      <a href="#" class="text-[13px] font-medium hover:opacity-80" style="color:var(--muted)">Apprendre</a>
+      <a href="#" class="text-[13px] font-medium hover:opacity-80" style="color:var(--muted)">Dictionnaire</a>
+      <a href="#" class="text-[13px] font-medium hover:opacity-80" style="color:var(--muted)">Encyclopédie</a>
+      <a href="#" class="text-[13px] font-medium hover:opacity-80" style="color:var(--muted)">Jeux</a>
+      <a href="#" class="text-[13px] font-medium hover:opacity-80" style="color:var(--muted)">Expressions</a>
+      <a href="#" class="text-[13px] font-medium hover:opacity-80" style="color:var(--muted)">Chants</a>
+      <button class="text-[13px] font-medium" style="color:var(--muted)">Plus ▾</button>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button class="hidden sm:flex rounded-full p-2 border transition-all-200" style="border-color:rgba(139,81,39,0.25)" aria-label="Recherche" onclick="document.getElementById('dico').scrollIntoView({behavior:'smooth'})">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="hidden sm:block rounded-full px-4 py-2 text-[13px] font-semibold transition-all-200" style="background:var(--ochre); color:var(--paper);" onmouseover="this.style.background='var(--ochre-dark)'" onmouseout="this.style.background='var(--ochre)'">
+        Commencer
+      </button>
+      <button id="menuBtn" class="rounded-full p-2 border lg:hidden" style="border-color:rgba(139,81,39,0.25)" aria-label="Menu" onclick="toggleMenu()">
+        <svg id="menuIconOpen" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        <svg id="menuIconClose" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden border-t px-5 py-4 lg:hidden" style="border-color:rgba(139,81,39,0.15); background:var(--paper);">
+    <div class="flex flex-col gap-3">
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Apprendre</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Dictionnaire</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Encyclopédie</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Jeux</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Expressions</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Chants</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Danses</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Traditions</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Contes & Légendes</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Podcasts</a>
+      <a href="#" class="text-sm font-medium" style="color:var(--muted)">Galerie</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden border-b" style="border-color:rgba(139,81,39,0.15)">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:py-28 lg:grid-cols-2 lg:items-center">
+    <div>
+      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.3em]" style="color:var(--ochre-light)">Langue kanak · Nouvelle-Calédonie</p>
+      <h1 class="font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">
+        Apprendre, préserver et partager la langue et la culture nêlêmwa.
+      </h1>
+      <p class="mt-6 max-w-xl text-[15px] leading-relaxed" style="color:var(--muted)">
+        Un espace vivant où les mots du lagon, de la forêt et des tribus se transmettent — leçons, dictionnaire, contes et chants, portés par les voix de celles et ceux qui les gardent.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <button class="flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all-200" style="background:var(--ochre); color:var(--paper);" onmouseover="this.style.background='var(--ochre-dark)'" onmouseout="this.style.background='var(--ochre)'">
+          Commencer à apprendre
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button id="dicoBtn" class="rounded-full border px-6 py-3 text-sm font-semibold transition-all-200" style="border-color:rgba(139,81,39,0.4)">
+          Explorer le dictionnaire
+        </button>
+      </div>
+
+      <div class="mt-16 grid grid-cols-2 gap-6 border-t pt-8 sm:grid-cols-4" style="border-color:rgba(139,81,39,0.2)">
+        <div><div class="font-display text-2xl font-semibold sm:text-3xl">1 240</div><div class="text-xs" style="color:var(--muted)">mots recensés</div></div>
+        <div><div class="font-display text-2xl font-semibold sm:text-3xl">86</div><div class="text-xs" style="color:var(--muted)">leçons</div></div>
+        <div><div class="font-display text-2xl font-semibold sm:text-3xl">54</div><div class="text-xs" style="color:var(--muted)">contes & légendes</div></div>
+        <div><div class="font-display text-2xl font-semibold sm:text-3xl">3 100</div><div class="text-xs" style="color:var(--muted)">apprenants</div></div>
+      </div>
+    </div>
+    <div class="relative mx-auto w-full max-w-md">
+      <div class="overflow-hidden rounded-3xl border shadow-xl" style="border-color:rgba(139,81,39,0.25)">
+        <div class="aspect-square w-full flex items-center justify-center" style="background:linear-gradient(135deg,#E6DABE,#D9C9A8)"><svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="#8B5127" stroke-width="1"><path d="M3 12 L12 4 L21 12 L21 21 L3 21 Z"/><path d="M9 21 V13 H15 V21"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEVRON DIVIDER -->
+<div class="flex justify-center py-3" style="opacity:.8">
+  <svg width="180" height="16" viewBox="0 0 180 16" fill="none"><path d="M0 8 L12 1 L24 15 L36 1 L48 15 L60 1 L72 15 L84 1 L96 15 L108 1 L120 15 L132 1 L144 15 L156 1 L168 15 L180 8" stroke="#8B5127" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- RUBRIQUES -->
+<section class="mx-auto max-w-7xl px-5 py-16">
+  <div class="mb-10 max-w-2xl">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em]" style="color:var(--ochre-light)">Explorer</p>
+    <h2 class="font-display text-3xl font-semibold sm:text-4xl">Toutes les rubriques</h2>
+    <p class="mt-3 text-[15px] leading-relaxed" style="color:var(--muted)">Chaque section rassemble un savoir : mots, gestes, sons et récits transmis par les tribus nêlêmwa.</p>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="rubriquesGrid"></div>
+</section>
+
+<!-- DICTIONNAIRE -->
+<section id="dico" class="border-y py-16" style="border-color:rgba(139,81,39,0.15); background:var(--paper-2)">
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="mb-10 max-w-2xl">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em]" style="color:var(--ochre-light)">Dictionnaire</p>
+      <h2 class="font-display text-3xl font-semibold sm:text-4xl">Français ⇄ Nêlêmwa</h2>
+      <p class="mt-3 text-[15px] leading-relaxed" style="color:var(--muted)">Tapez un mot en français ou en nêlêmwa.</p>
+    </div>
+    <div class="mb-6 flex items-center gap-3 rounded-full border px-4 py-3" style="border-color:rgba(139,81,39,0.25); background:var(--card)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="dicoSearch" placeholder="Rechercher un mot… (ex : eau, wè)" class="w-full bg-transparent text-sm outline-none" oninput="renderDico()" />
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2" id="dicoGrid"></div>
+  </div>
+</section>
+
+<!-- ENCYCLOPÉDIE -->
+<section class="mx-auto max-w-7xl px-5 py-16">
+  <div class="mb-10 max-w-2xl">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em]" style="color:var(--ochre-light)">Encyclopédie</p>
+    <h2 class="font-display text-3xl font-semibold sm:text-4xl">Savoirs du territoire</h2>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="encycloGrid"></div>
+</section>
+
+<!-- JEUX -->
+<section class="border-y py-16" style="border-color:rgba(139,81,39,0.15); background:var(--ink); color:var(--paper)">
+  <div class="mx-auto max-w-7xl px-5">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em]" style="color:var(--gold)">Jeux</p>
+    <h2 class="font-display text-3xl font-semibold sm:text-4xl">Apprendre en jouant</h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="gamesGrid"></div>
+    <p id="quizResult" class="mt-6 hidden items-center gap-2 text-sm" style="color:var(--gold)"></p>
+  </div>
+</section>
+
+<!-- CONTES & PODCASTS -->
+<section class="mx-auto max-w-7xl px-5 py-16">
+  <div class="grid gap-12 lg:grid-cols-2">
+    <div>
+      <div class="mb-10 max-w-2xl">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em]" style="color:var(--ochre-light)">Récits</p>
+        <h2 class="font-display text-3xl font-semibold">Contes & légendes</h2>
+      </div>
+      <div class="space-y-3" id="talesList"></div>
+    </div>
+    <div>
+      <div class="mb-10 max-w-2xl">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em]" style="color:var(--ochre-light)">Écouter</p>
+        <h2 class="font-display text-3xl font-semibold">Podcasts récents</h2>
+      </div>
+      <div class="space-y-3" id="podcastsList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEVRON DIVIDER -->
+<div class="flex justify-center py-3" style="opacity:.8">
+  <svg width="180" height="16" viewBox="0 0 180 16" fill="none"><path d="M0 8 L12 1 L24 15 L36 1 L48 15 L60 1 L72 15 L84 1 L96 15 L108 1 L120 15 L132 1 L144 15 L156 1 L168 15 L180 8" stroke="#8B5127" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- CITATION -->
+<section class="mx-auto max-w-3xl px-5 py-16 text-center">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ochre-light)" stroke-width="2" class="mx-auto mb-4"><path d="M12 3v6M5 8l4 4-4 4M19 8l-4 4 4 4"/></svg>
+  <p class="font-display text-2xl italic leading-relaxed sm:text-3xl">« Une langue qui s'endort, c'est une part du monde qui se tait. »</p>
+  <p class="mt-4 text-sm" style="color:var(--faint)">— Aîné de la tribu de Nénémas</p>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="border-t py-16" style="border-color:rgba(139,81,39,0.15); background:var(--paper-2)">
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="mb-10 max-w-2xl">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em]" style="color:var(--ochre-light)">Communauté</p>
+      <h2 class="font-display text-3xl font-semibold sm:text-4xl">Ce qu'ils en disent</h2>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-3" id="testimonialsGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="mx-auto max-w-7xl px-5 py-16">
+  <div class="grid gap-10 lg:grid-cols-2">
+    <div>
+      <div class="mb-10 max-w-2xl">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em]" style="color:var(--ochre-light)">Contact</p>
+        <h2 class="font-display text-3xl font-semibold sm:text-4xl">Une question, une contribution ?</h2>
+        <p class="mt-3 text-[15px] leading-relaxed" style="color:var(--muted)">Locuteurs, familles et enseignants sont invités à enrichir la plateforme.</p>
+      </div>
+      <div class="space-y-3 text-sm" style="color:var(--muted)">
+        <p class="flex items-center gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Poum & Koumac, Nouvelle-Calédonie</p>
+        <p class="flex items-center gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> contact@tuuli-nelemwa.nc</p>
+      </div>
+    </div>
+    <form class="space-y-3 rounded-2xl border p-6" style="border-color:rgba(139,81,39,0.2); background:var(--card)" onsubmit="return false;">
+      <input placeholder="Nom" class="w-full rounded-lg border bg-transparent px-4 py-2.5 text-sm outline-none" style="border-color:rgba(139,81,39,0.25)" />
+      <input placeholder="Email" class="w-full rounded-lg border bg-transparent px-4 py-2.5 text-sm outline-none" style="border-color:rgba(139,81,39,0.25)" />
+      <textarea placeholder="Message" rows="4" class="w-full rounded-lg border bg-transparent px-4 py-2.5 text-sm outline-none" style="border-color:rgba(139,81,39,0.25)"></textarea>
+      <button type="button" class="w-full rounded-full py-3 text-sm font-semibold transition-all-200" style="background:var(--ochre); color:var(--paper);" onmouseover="this.style.background='var(--ochre-dark)'" onmouseout="this.style.background='var(--ochre)'">Envoyer le message</button>
+    </form>
+  </div>
+</section>
+
+<!-- DIAMOND RULE -->
+<div class="flex items-center justify-center gap-3 py-2">
+  <span class="h-px w-16" style="background:rgba(139,81,39,0.4)"></span>
+  <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0 L14 7 L7 14 L0 7 Z" fill="none" stroke="#8B5127" stroke-width="1.2"/></svg>
+  <span class="h-px w-16" style="background:rgba(139,81,39,0.4)"></span>
+</div>
+
+<!-- FOOTER -->
+<footer class="border-t py-12" style="border-color:rgba(139,81,39,0.2); background:var(--ink); color:rgba(239,230,208,0.8)">
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="grid gap-8 sm:grid-cols-4">
+      <div>
+        <div class="flex items-center gap-2" style="color:var(--paper)">
+          <div class="h-7 w-7 rounded-full flex items-center justify-center" style="border:1px solid rgba(139,81,39,0.4); background:rgba(239,230,208,0.1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C79A5B" stroke-width="1.5"><path d="M3 12 L12 4 L21 12 L21 21 L3 21 Z"/><path d="M9 21 V13 H15 V21"/></svg></div>
+          <span class="font-display font-semibold tracking-wide">NÊLÊMWA</span>
+        </div>
+        <p class="mt-2 text-xs">Préserver la langue nêlêmwa pour les générations futures.</p>
+      </div>
+      <div>
+        <h5 class="text-xs font-semibold uppercase tracking-wider" style="color:var(--paper)">Découvrir</h5>
+        <ul class="mt-3 space-y-2 text-xs">
+          <li><a href="#" class="hover:opacity-80">Apprendre</a></li>
+          <li><a href="#" class="hover:opacity-80">Dictionnaire</a></li>
+          <li><a href="#" class="hover:opacity-80">Encyclopédie</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-xs font-semibold uppercase tracking-wider" style="color:var(--paper)">Culture</h5>
+        <ul class="mt-3 space-y-2 text-xs">
+          <li><a href="#" class="hover:opacity-80">Chants</a></li>
+          <li><a href="#" class="hover:opacity-80">Danses</a></li>
+          <li><a href="#" class="hover:opacity-80">Contes & Légendes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-xs font-semibold uppercase tracking-wider" style="color:var(--paper)">Plateforme</h5>
+        <ul class="mt-3 space-y-2 text-xs">
+          <li><a href="#" class="hover:opacity-80">À propos</a></li>
+          <li><a href="#" class="hover:opacity-80">Contact</a></li>
+          <li><a href="#" class="hover:opacity-80">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t pt-6 text-xs sm:flex-row" style="border-color:rgba(139,81,39,0.25)">
+      <span>© 2026 TUULI-Nêlêmwa. Tous droits réservés.</span>
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-1 hover:opacity-100" style="opacity:.7">
+        Haut de page
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  const m = document.getElementById('mobileMenu');
+  const open = document.getElementById('menuIconOpen');
+  const close = document.getElementById('menuIconClose');
+  m.classList.toggle('hidden');
+  open.classList.toggle('hidden');
+  close.classList.toggle('hidden');
+}
+document.getElementById('dicoBtn').addEventListener('click', ()=> document.getElementById('dico').scrollIntoView({behavior:'smooth'}));
+
+const RUBRIQUES = [
+  {icon:'book', title:'Apprendre', desc:'Parcours débutant à avancé, audio et quiz.'},
+  {icon:'search', title:'Dictionnaire', desc:'Recherche bilingue instantanée avec audio.'},
+  {icon:'landmark', title:'Encyclopédie', desc:'Faune, flore, coutumes et histoire.'},
+  {icon:'gamepad', title:'Jeux', desc:'Quiz, memory, mots cachés, défis quotidiens.'},
+  {icon:'music', title:'Chants', desc:'Paroles, traductions et explications.'},
+  {icon:'users', title:'Traditions', desc:'Cérémonies, artisanat et objets coutumiers.'},
+];
+const ICONS = {
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
+  landmark:'<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+  gamepad:'<line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/><rect x="2" y="6" width="20" height="12" rx="4"/>',
+  music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  fish:'<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6-3.56 0-7.56-2.54-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .17 6.5-1.17 1.5-1.17 5-.17 6.5C5.58 18.03 7 16 7 13.33"/>',
+  bird:'<path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-11 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+};
+function icon(name, size=18){ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`; }
+
+document.getElementById('rubriquesGrid').innerHTML = RUBRIQUES.map(r => `
+  <div class="group rounded-2xl border p-6 transition-all-200" style="border-color:rgba(139,81,39,0.2); background:var(--card)" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 10px 25px rgba(36,27,18,0.12)'" onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+    <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-full" style="background:rgba(139,81,39,0.12); color:var(--ochre)">${icon(r.icon)}</div>
+    <h3 class="font-display text-lg font-semibold">${r.title}</h3>
+    <p class="mt-1 text-sm" style="color:var(--muted)">${r.desc}</p>
+    <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold" style="color:var(--ochre)">Découvrir ${icon('search',0)===''?'':''}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+  </div>
+`).join('');
+
+const DICO = [
+  {fr:'eau', ne:'wè', cat:'n.', ex:"Wè kaduva — L'eau est fraîche."},
+  {fr:'maison', ne:'hnalup', cat:'n.', ex:'Hnalup i drai — La maison est grande.'},
+  {fr:'requin', ne:'bwa', cat:'n.', ex:'Bwa i tii dö bwaa — Le requin nage dans le lagon.'},
+  {fr:'merci', ne:'vamalep', cat:'interj.', ex:"Vamalep bien pour l'accueil."},
+  {fr:'igname', ne:'dö', cat:'n.', ex:"Dö kadu i men — L'igname est prête."},
+  {fr:'chanter', ne:'hle', cat:'v.', ex:'Nyö hle — Je chante.'},
+];
+const favorites = {};
+function renderDico(){
+  const q = document.getElementById('dicoSearch').value.trim().toLowerCase();
+  const list = q ? DICO.filter(d => d.fr.toLowerCase().includes(q) || d.ne.toLowerCase().includes(q)) : DICO;
+  const grid = document.getElementById('dicoGrid');
+  if(list.length === 0){
+    grid.innerHTML = `<p class="col-span-2 text-sm" style="color:var(--faint)">Aucun mot trouvé pour « ${q} ».</p>`;
+    return;
+  }
+  grid.innerHTML = list.map(d => `
+    <div class="flex items-start justify-between gap-3 rounded-xl border p-4" style="border-color:rgba(139,81,39,0.2); background:var(--card)">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-semibold">${d.ne}</span>
+          <span class="font-mono text-[10px]" style="color:var(--ochre-light)">${d.cat}</span>
+          <button style="color:var(--ochre)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+        </div>
+        <p class="text-sm" style="color:var(--muted)">${d.fr}</p>
+        <p class="mt-1 text-xs italic" style="color:var(--faint)">${d.ex}</p>
+      </div>
+      <button onclick="toggleFav('${d.fr}', this)" aria-label="Favori">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="${favorites[d.fr] ? 'var(--ochre-light)' : 'none'}" stroke="${favorites[d.fr] ? 'var(--ochre-light)' : 'var(--faint)'}" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </button>
+    </div>
+  `).join('');
+}
+function toggleFav(word, btn){
+  favorites[word] = !favorites[word];
+  renderDico();
+}
+renderDico();
+
+const ENCYCLO = [
+  {icon:'fish', title:'Faune marine', desc:'Requins-guitares, tortues, poissons-perroquets du lagon.', tag:'12 fiches'},
+  {icon:'bird', title:'Oiseaux', desc:'Cagou, notou et espèces endémiques du massif.', tag:'9 fiches'},
+  {icon:'leaf', title:'Plantes médicinales', desc:'Savoirs botaniques transmis par les tribus.', tag:'17 fiches'},
+  {icon:'landmark', title:'Coutumes', desc:'Le geste coutumier, ses règles et sa portée sociale.', tag:'8 fiches'},
+];
+document.getElementById('encycloGrid').innerHTML = ENCYCLO.map(e => `
+  <div class="rounded-2xl border p-5" style="border-color:rgba(139,81,39,0.2); background:var(--card)">
+    <div style="color:var(--ochre)">${icon(e.icon,20)}</div>
+    <h3 class="mt-3 font-display text-base font-semibold">${e.title}</h3>
+    <p class="mt-1 text-xs leading-relaxed" style="color:var(--muted)">${e.desc}</p>
+    <span class="mt-3 inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium" style="border-color:rgba(139,81,39,0.25); background:rgba(139,81,39,0.08); color:var(--ochre-dark)">${e.tag}</span>
+  </div>
+`).join('');
+
+const GAMES = [
+  {title:'Quiz éclair', desc:'10 questions, 60 secondes.'},
+  {title:'Memory des mots', desc:'Associe mot et image du lagon.'},
+  {title:'Mots cachés', desc:'Retrouve le vocabulaire de la forêt.'},
+  {title:'Défi du jour', desc:'Une nouvelle épreuve chaque matin.'},
+];
+document.getElementById('gamesGrid').innerHTML = GAMES.map(g => `
+  <div class="rounded-2xl border p-5 transition-all-200" style="border-color:rgba(199,154,91,0.25); background:rgba(239,230,208,0.05)" onmouseover="this.style.background='rgba(239,230,208,0.1)'" onmouseout="this.style.background='rgba(239,230,208,0.05)'">
+    <div style="color:var(--gold)">${icon('gamepad',18)}</div>
+    <h3 class="mt-3 font-display text-base font-semibold">${g.title}</h3>
+    <p class="mt-1 text-xs" style="color:rgba(239,230,208,0.7)">${g.desc}</p>
+    <button onclick="playGame()" class="mt-4 text-xs font-semibold" style="color:var(--gold)">Jouer →</button>
+  </div>
+`).join('');
+function playGame(){
+  const score = Math.floor(Math.random()*4)+7;
+  const el = document.getElementById('quizResult');
+  el.classList.remove('hidden');
+  el.classList.add('flex');
+  el.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Score du dernier défi : ${score}/10 — badge « Apprenti » débloqué.`;
+}
+
+const TALES = [
+  {title:'La légende du bénitier', duration:'6 min', author:'Conteuse de Nénémas'},
+  {title:"L'esprit du tabou", duration:'9 min', author:'Vieux Waya'},
+  {title:'Pourquoi la mer est salée', duration:'4 min', author:'Conteuse de Nénémas'},
+];
+document.getElementById('talesList').innerHTML = TALES.map(t => `
+  <div class="flex items-center justify-between rounded-xl border p-4" style="border-color:rgba(139,81,39,0.2); background:var(--card)">
+    <div>
+      <h4 class="font-display text-sm font-semibold">${t.title}</h4>
+      <p class="text-xs" style="color:var(--faint)">${t.author} · ${t.duration}</p>
+    </div>
+    <button class="flex h-9 w-9 items-center justify-center rounded-full" style="background:var(--ochre); color:var(--paper)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </button>
+  </div>
+`).join('');
+
+const PODCASTS = [
+  {title:"Paroles d'aînés — ép. 1", len:'24:10'},
+  {title:'Pêche et savoirs marins', len:'18:42'},
+  {title:'Chants de tribu', len:'31:05'},
+];
+document.getElementById('podcastsList').innerHTML = PODCASTS.map(p => `
+  <div class="flex items-center justify-between rounded-xl border p-4" style="border-color:rgba(139,81,39,0.2); background:var(--card)">
+    <div class="flex items-center gap-3">
+      <div class="flex h-9 w-9 items-center justify-center rounded-full" style="background:rgba(139,81,39,0.12); color:var(--ochre)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+      </div>
+      <h4 class="font-display text-sm font-semibold">${p.title}</h4>
+    </div>
+    <span class="font-mono text-xs" style="color:var(--faint)">${p.len}</span>
+  </div>
+`).join('');
+
+const TESTIMONIALS = [
+  {name:'Elowa T.', quote:"Apprendre le nêlêmwa avec ma grand-mère audio en main, c'était inespéré."},
+  {name:'Marc D.', quote:"Le dictionnaire est devenu mon compagnon quotidien à l'école."},
+  {name:'Sivane K.', quote:'Les contes racontés par les aînés donnent vie à chaque leçon.'},
+];
+document.getElementById('testimonialsGrid').innerHTML = TESTIMONIALS.map(t => `
+  <div class="rounded-2xl border p-5" style="border-color:rgba(139,81,39,0.2); background:var(--card)">
+    <div class="mb-3 flex gap-0.5" style="color:var(--ochre-light)">
+      ${'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'.repeat(5)}
+    </div>
+    <p class="text-sm italic" style="color:var(--muted)">"${t.quote}"</p>
+    <p class="mt-3 text-xs font-semibold">${t.name}</p>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
